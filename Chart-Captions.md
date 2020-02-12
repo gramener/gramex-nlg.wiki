@@ -23,7 +23,8 @@
   {% if df['Sales'].is_monotonic %}
   {% set trend = 'increase' if is_increasing(df['Sales']) else 'decrease' %}
   All {{ humanize(df[df.columns[1]].nunique()) }} {{ G.pluralize(df.columns[1]).lower() }}
-  have seen a steady {{ trend }} in sales from {{ df['Order Date'].min() }} to {{ df['Order Date'].max() }}.
+  have seen a steady {{ trend }} in sales from {{ df['Order Date'].min() }}
+  to {{ df['Order Date'].max() }}.
   {% end %}
   ```
 * **Notes**: Arrays may have mathematical properties like monotonicty, which can be linked to semantics like "growth", "increase" or "decline". Non-negativity may be linked to "profitable"-ity. This particular example requires two features:
